@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="icon" type="image/webp" href="./logo-128.webp" />
     <title>Тихий Берег — Вторая жизнь отходов</title>
     <meta
       name="description"
@@ -15,14 +15,18 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Dnu76y4X.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D11MBNgF.css">
+    <script type="module" crossorigin src="./assets/index-BQ7ZsDWk.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-vendor-DPAbQ9CY.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DIoLOow4.css">
   </head>
   <body data-lighting="daylight">
     <!-- Minimal single-line top bar -->
     <header class="topbar" id="siteHeader">
       <a href="#showcase" class="brand" aria-label="Тихий Берег — к экспозиции">
-        <img src="./logo.png" class="brand-logo" width="22" height="22" alt="" />
+        <picture>
+          <source srcset="./logo-128.webp" type="image/webp" />
+          <img src="./logo.png" class="brand-logo" width="22" height="22" alt="" decoding="async" />
+        </picture>
         <span class="brand-name">Тихий Берег</span>
       </a>
 
@@ -57,9 +61,25 @@
 
     <main>
       <!-- Full-viewport quiet gallery canvas -->
-      <section class="stage" id="showcase" data-lighting="daylight" data-exhibit="0">
+      <section class="stage is-model-loading" id="showcase" data-lighting="daylight" data-exhibit="0">
         <div class="stage-bg" aria-hidden="true"></div>
         <div class="stage-progress" id="loadProgress" aria-hidden="true"></div>
+
+        <!-- Instant lightweight WebP poster backdrop shown until GLB finishes rendering -->
+        <div class="stage-poster-wrap" id="stagePosterWrap" aria-hidden="true">
+          <img
+            id="stagePoster"
+            class="stage-poster"
+            src="./previews/01-pacific-resin.webp"
+            alt=""
+            decoding="async"
+            fetchpriority="high"
+          />
+          <div class="stage-loader" id="stageLoader">
+            <span class="loader-dot" aria-hidden="true"></span>
+            <span class="loader-text" id="loaderText">Загрузка 3D…</span>
+          </div>
+        </div>
 
         <div class="canvas-wrap">
           <canvas id="ecoCanvas" aria-label="Интерактивная 3D-модель эко-композиции"></canvas>
@@ -113,7 +133,7 @@
       <!-- Single calm below-the-fold section -->
       <section class="exhibition-sheet" id="media">
         <div class="sheet-inner">
-          <!-- Video player showcase -->
+          <!-- Video player showcase (strict lazy loading: preload="none", src set on demand) -->
           <div class="media-block">
             <div class="media-head">
               <span class="eyebrow">Видеообзоры</span>
@@ -141,7 +161,7 @@
                 id="showcaseVideo"
                 controls
                 playsinline
-                preload="metadata"
+                preload="none"
                 aria-label="Видеообзор экспозиции"
                 hidden
               ></video>
@@ -151,6 +171,8 @@
                   id="placeholderPoster"
                   class="placeholder-poster"
                   alt=""
+                  decoding="async"
+                  loading="lazy"
                   hidden
                 />
                 <div class="placeholder-scrim">
@@ -167,7 +189,7 @@
 
             <div class="media-meta-row">
               <span class="media-caption" id="mediaCaption">
-                Обзор всех трёх работ с дикторской озвучкой
+                Обзор всех трёх работ проекта «Тихий Берег» с дикторской озвучкой
               </span>
               <span class="media-duration" id="mediaDuration" hidden></span>
             </div>
